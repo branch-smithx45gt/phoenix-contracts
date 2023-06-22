@@ -1,16 +1,20 @@
-default: build
+default: all
 
-all: test
+all: lint build test
 
-test: build
+test:
 	cargo test
 
 build:
-	cargo build --target wasm32-unknown-unknown --release 
-	@ls -l target/wasm32-unknown-unknown/release/*.wasm
+	cargo build --target wasm32-unknown-unknown --release
+
+lint: fmt clippy
 
 fmt:
 	cargo fmt --all
+
+clippy:
+	cargo clippy --all-targets -- -D warnings
 
 clean:
 	cargo clean
